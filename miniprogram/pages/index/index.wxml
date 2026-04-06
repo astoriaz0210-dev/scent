@@ -1,0 +1,197 @@
+<view class="page-container">
+  <view class="header">
+    <text class="title">Discover</text>
+    <text class="subtitle">Find your scent.</text>
+  </view>
+
+  <view class="filters">
+    <view class="filter-group">
+      <view class="filter-header" bindtap="openSelector" data-key="family">
+        <text class="filter-title">香型</text>
+        <view class="filter-right">
+          <text class="filter-value">{{familySummary}}</text>
+          <text class="icon-arrow {{activePanelKey === 'family' ? 'up' : 'down'}}"></text>
+        </view>
+      </view>
+      <scroll-view class="selected-row" wx:if="{{selectedFamilies.length}}" scroll-x="true" show-scrollbar="false">
+        <view class="selected-row-inner">
+          <view wx:for="{{selectedFamilies}}" wx:key="*this" class="selected-chip" data-key="family" data-item="{{item}}" bindtap="handleRemoveSelected">
+            <text class="selected-chip-text">{{item}}</text>
+            <text class="selected-chip-remove">×</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-panel" wx:if="{{activePanelKey === 'family'}}">
+        <view class="panel-topbar">
+          <view class="panel-search">
+            <input class="panel-search-input" placeholder="{{panelPlaceholder}}" value="{{panelQuery}}" bindinput="handleSelectorInput" confirm-type="search" focus="true" />
+          </view>
+        </view>
+
+        <view class="panel-section" wx:if="{{!panelQuery}}">
+          <view class="panel-chips">
+            <view wx:for="{{panelHotOptions}}" wx:key="value" class="panel-chip {{panelSelectedValues.includes(item.value) ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">{{item.label}}</view>
+          </view>
+        </view>
+
+        <scroll-view class="panel-list" scroll-y="true" wx:else>
+          <view wx:for="{{panelRenderOptions}}" wx:key="value" class="panel-item {{item.selected ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">
+            <rich-text class="panel-item-text" nodes="{{item.nodes}}"></rich-text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <view class="filter-header" bindtap="openSelector" data-key="note">
+        <text class="filter-title">香调</text>
+        <view class="filter-right">
+          <text class="filter-value">{{noteSummary}}</text>
+          <text class="icon-arrow {{activePanelKey === 'note' ? 'up' : 'down'}}"></text>
+        </view>
+      </view>
+      <scroll-view class="selected-row" wx:if="{{selectedNotes.length}}" scroll-x="true" show-scrollbar="false">
+        <view class="selected-row-inner">
+          <view wx:for="{{selectedNotes}}" wx:key="*this" class="selected-chip" data-key="note" data-item="{{item}}" bindtap="handleRemoveSelected">
+            <text class="selected-chip-text">{{item}}</text>
+            <text class="selected-chip-remove">×</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-panel" wx:if="{{activePanelKey === 'note'}}">
+        <view class="panel-topbar">
+          <view class="panel-search">
+            <input class="panel-search-input" placeholder="{{panelPlaceholder}}" value="{{panelQuery}}" bindinput="handleSelectorInput" confirm-type="search" focus="true" />
+          </view>
+        </view>
+
+        <view class="panel-section" wx:if="{{!panelQuery}}">
+          <view class="panel-chips">
+            <view wx:for="{{panelHotOptions}}" wx:key="value" class="panel-chip {{panelSelectedValues.includes(item.value) ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">{{item.label}}</view>
+          </view>
+        </view>
+
+        <scroll-view class="panel-list" scroll-y="true" wx:else>
+          <view wx:for="{{panelRenderOptions}}" wx:key="value" class="panel-item {{item.selected ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">
+            <rich-text class="panel-item-text" nodes="{{item.nodes}}"></rich-text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <view class="filter-header" bindtap="openSelector" data-key="style">
+        <text class="filter-title">风格</text>
+        <view class="filter-right">
+          <text class="filter-value">{{styleSummary}}</text>
+          <text class="icon-arrow {{activePanelKey === 'style' ? 'up' : 'down'}}"></text>
+        </view>
+      </view>
+      <scroll-view class="selected-row" wx:if="{{selectedStyles.length}}" scroll-x="true" show-scrollbar="false">
+        <view class="selected-row-inner">
+          <view wx:for="{{selectedStyles}}" wx:key="*this" class="selected-chip" data-key="style" data-item="{{item}}" bindtap="handleRemoveSelected">
+            <text class="selected-chip-text">{{item}}</text>
+            <text class="selected-chip-remove">×</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-panel" wx:if="{{activePanelKey === 'style'}}">
+        <view class="panel-topbar">
+          <view class="panel-search">
+            <input class="panel-search-input" placeholder="{{panelPlaceholder}}" value="{{panelQuery}}" bindinput="handleSelectorInput" confirm-type="search" focus="true" />
+          </view>
+        </view>
+
+        <view class="panel-section" wx:if="{{!panelQuery}}">
+          <view class="panel-chips">
+            <view wx:for="{{panelHotOptions}}" wx:key="value" class="panel-chip {{panelSelectedValues.includes(item.value) ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">{{item.label}}</view>
+          </view>
+        </view>
+
+        <scroll-view class="panel-list" scroll-y="true" wx:else>
+          <view wx:for="{{panelRenderOptions}}" wx:key="value" class="panel-item {{item.selected ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">
+            <rich-text class="panel-item-text" nodes="{{item.nodes}}"></rich-text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <view class="filter-header" bindtap="openSelector" data-key="brand">
+        <text class="filter-title">品牌</text>
+        <view class="filter-right">
+          <text class="filter-value">{{brandSummary}}</text>
+          <text class="icon-arrow {{activePanelKey === 'brand' ? 'up' : 'down'}}"></text>
+        </view>
+      </view>
+      <scroll-view class="selected-row" wx:if="{{selectedBrands.length}}" scroll-x="true" show-scrollbar="false">
+        <view class="selected-row-inner">
+          <view wx:for="{{selectedBrands}}" wx:key="*this" class="selected-chip" data-key="brand" data-item="{{item}}" bindtap="handleRemoveSelected">
+            <text class="selected-chip-text">{{item}}</text>
+            <text class="selected-chip-remove">×</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-panel" wx:if="{{activePanelKey === 'brand'}}">
+        <view class="panel-topbar">
+          <view class="panel-search">
+            <input class="panel-search-input" placeholder="{{panelPlaceholder}}" value="{{panelQuery}}" bindinput="handleSelectorInput" confirm-type="search" focus="true" />
+          </view>
+        </view>
+
+        <view class="panel-section" wx:if="{{!panelQuery}}">
+          <view class="panel-chips">
+            <view wx:for="{{panelHotOptions}}" wx:key="value" class="panel-chip {{panelSelectedValues.includes(item.value) ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">{{item.label}}</view>
+          </view>
+        </view>
+
+        <scroll-view class="panel-list" scroll-y="true" wx:else>
+          <view wx:for="{{panelRenderOptions}}" wx:key="value" class="panel-item {{item.selected ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">
+            <rich-text class="panel-item-text" nodes="{{item.nodes}}"></rich-text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <view class="filter-group">
+      <view class="filter-header" bindtap="openSelector" data-key="similar">
+        <text class="filter-title">类似</text>
+        <view class="filter-right">
+          <text class="filter-value">{{similarSummary}}</text>
+          <text class="icon-arrow {{activePanelKey === 'similar' ? 'up' : 'down'}}"></text>
+        </view>
+      </view>
+      <scroll-view class="selected-row" wx:if="{{selectedSimilarItems.length}}" scroll-x="true" show-scrollbar="false">
+        <view class="selected-row-inner">
+          <view wx:for="{{selectedSimilarItems}}" wx:key="value" class="selected-chip" data-key="similar" data-item="{{item.value}}" bindtap="handleRemoveSelected">
+            <text class="selected-chip-text">{{item.label}}</text>
+            <text class="selected-chip-remove">×</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-panel" wx:if="{{activePanelKey === 'similar'}}">
+        <view class="panel-topbar">
+          <view class="panel-search">
+            <input class="panel-search-input" placeholder="{{panelPlaceholder}}" value="{{panelQuery}}" bindinput="handleSelectorInput" confirm-type="search" focus="true" />
+          </view>
+        </view>
+
+        <view class="panel-section" wx:if="{{!panelQuery}}">
+          <view class="panel-chips">
+            <view wx:for="{{panelHotOptions}}" wx:key="value" class="panel-chip {{panelSelectedValues.includes(item.value) ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">{{item.label}}</view>
+          </view>
+        </view>
+
+        <scroll-view class="panel-list" scroll-y="true" wx:else>
+          <view wx:for="{{panelRenderOptions}}" wx:key="value" class="panel-item {{item.selected ? 'active' : ''}}" data-value="{{item.value}}" data-label="{{item.label}}" bindtap="handleSelectorPick">
+            <rich-text class="panel-item-text" nodes="{{item.nodes}}"></rich-text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button class="btn-primary" bindtap="handleRecommend">查看推荐</button>
+  </view>
+</view>

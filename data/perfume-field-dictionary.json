@@ -1,0 +1,164 @@
+[
+  {
+    "field": "brand",
+    "required": true,
+    "type": "string",
+    "description": "品牌标准名",
+    "sourcePriority": ["品牌官网", "Wikidata", "Wikipedia"],
+    "mapsTo": "brand",
+    "example": "Chanel"
+  },
+  {
+    "field": "name",
+    "required": true,
+    "type": "string",
+    "description": "香水标准名",
+    "sourcePriority": ["品牌官网", "Wikidata", "Wikipedia", "社区别名"],
+    "mapsTo": "name",
+    "example": "Chanel Chance Eau Fraîche"
+  },
+  {
+    "field": "aliases",
+    "required": false,
+    "type": "string[]",
+    "description": "别名、译名、旧名",
+    "sourcePriority": ["Wikipedia", "社区站点", "人工整理"],
+    "mapsTo": "aliases",
+    "example": ["Chanel 邂逅清新", "Chance Eau Fraiche"]
+  },
+  {
+    "field": "perfumer",
+    "required": false,
+    "type": "string",
+    "description": "调香师姓名",
+    "sourcePriority": ["品牌官网", "品牌新闻稿", "Wikidata", "Parfumo", "Fragrantica"],
+    "mapsTo": "perfumer",
+    "example": "Jacques Polge"
+  },
+  {
+    "field": "releaseYear",
+    "required": true,
+    "type": "number",
+    "description": "首发年份",
+    "sourcePriority": ["品牌官网", "品牌新闻稿", "Wikidata", "Wikipedia"],
+    "mapsTo": "releaseYear",
+    "example": 2007
+  },
+  {
+    "field": "family",
+    "required": true,
+    "type": "string[]",
+    "description": "香型标准值，支持 1-2 个（柑橘调/花香调/木质调/东方调/馥奇调/甘苔调/皮革调/绿叶调/水生调/美食调）",
+    "sourcePriority": ["品牌官网", "人工标准化"],
+    "mapsTo": "family",
+    "example": ["花香调", "东方调"]
+  },
+  {
+    "field": "marketType",
+    "required": true,
+    "type": "enum",
+    "description": "商业香或沙龙香分类",
+    "sourcePriority": ["品牌定位", "渠道属性", "人工确认"],
+    "mapsTo": "marketType",
+    "example": "商业香"
+  },
+  {
+    "field": "intensity",
+    "required": false,
+    "type": "number",
+    "description": "气味强度/存在感，1-5 分级：1=贴肤很轻，2=偏轻清爽，3=中等平衡，4=明显扩散，5=强烈浓郁",
+    "sourcePriority": ["人工标准化", "用户体验复核"],
+    "mapsTo": "intensity",
+    "example": 3
+  },
+  {
+    "field": "notes.top",
+    "required": true,
+    "type": "string[]",
+    "description": "前调",
+    "sourcePriority": ["品牌官网", "Parfumo", "Fragrantica", "Basenotes"],
+    "mapsTo": "topNotes",
+    "example": ["柠檬", "香橙", "雪松"]
+  },
+  {
+    "field": "notes.middle",
+    "required": true,
+    "type": "string[]",
+    "description": "中调",
+    "sourcePriority": ["品牌官网", "Parfumo", "Fragrantica", "Basenotes"],
+    "mapsTo": "middleNotes",
+    "example": ["茉莉", "风信子", "粉红胡椒"]
+  },
+  {
+    "field": "notes.base",
+    "required": true,
+    "type": "string[]",
+    "description": "后调",
+    "sourcePriority": ["品牌官网", "Parfumo", "Fragrantica", "Basenotes"],
+    "mapsTo": "baseNotes",
+    "example": ["白麝香", "琥珀", "柚木"]
+  },
+  {
+    "field": "derived.reviewTags",
+    "required": false,
+    "type": "string[]",
+    "description": "评论关键词标准标签",
+    "sourcePriority": ["评论文本抽取", "人工词典映射"],
+    "mapsTo": "reviewTags",
+    "example": ["清新通勤", "气味干净"]
+  },
+  {
+    "field": "derived.scenes",
+    "required": false,
+    "type": "string[]",
+    "description": "场景标签",
+    "sourcePriority": ["规则派生", "官网描述", "人工复核"],
+    "mapsTo": "scenes",
+    "example": ["通勤", "日常"]
+  },
+  {
+    "field": "derived.seasons",
+    "required": false,
+    "type": "string[]",
+    "description": "季节标签",
+    "sourcePriority": ["规则派生", "官网描述", "人工复核"],
+    "mapsTo": "season",
+    "example": ["春季", "夏季"]
+  },
+  {
+    "field": "description",
+    "required": true,
+    "type": "string",
+    "description": "香水简要描述",
+    "sourcePriority": ["品牌官网", "人工整理"],
+    "mapsTo": "description",
+    "example": "柑橘与木质平衡得很好，适合希望气味清爽、接受度高的用户。"
+  },
+  {
+    "field": "source.primaryName",
+    "required": true,
+    "type": "string",
+    "description": "主来源名称",
+    "sourcePriority": ["固定记录"],
+    "mapsTo": "source.primaryName",
+    "example": "Chanel 官方产品页"
+  },
+  {
+    "field": "source.primaryUrl",
+    "required": true,
+    "type": "string",
+    "description": "主来源链接",
+    "sourcePriority": ["固定记录"],
+    "mapsTo": "source.primaryUrl",
+    "example": "https://www.chanel.com/"
+  },
+  {
+    "field": "quality.confidence",
+    "required": true,
+    "type": "enum",
+    "description": "字段整体置信度",
+    "sourcePriority": ["规则判断"],
+    "mapsTo": "confidence",
+    "example": "high"
+  }
+]

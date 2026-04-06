@@ -1,0 +1,17 @@
+{
+  "name": "perfume-mini-program",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "clean:aliases": "node scripts/clean-perfume-aliases.js",
+    "clean:names": "node scripts/clean-perfume-names.js",
+    "translate:notes": "node scripts/translate-notes-to-zh.js",
+    "repair:notes": "node scripts/repair-notes-from-dataset.js",
+    "validate:data": "node scripts/perfume-data.js",
+    "clean:data": "node scripts/clean-perfume-template.js",
+    "sync:data": "node scripts/sync-perfumes-data.js",
+    "append:high-value": "node scripts/append-high-value-perfumes.js",
+    "refine:added": "node scripts/refine-added-perfumes.js"
+  }
+}

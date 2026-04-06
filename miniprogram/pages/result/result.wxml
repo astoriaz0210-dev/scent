@@ -1,0 +1,39 @@
+<view class="page-container">
+  <view class="header">
+    <text class="title">Recommendations</text>
+    <text class="subtitle" wx:if="{{recommendations.length > 0}}">为你找到 {{recommendations.length}} 款香水</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{recommendations.length === 0}}">
+    <text class="empty-text">未找到完全匹配的香水，请尝试减少筛选条件。</text>
+  </view>
+
+  <view class="list" wx:else>
+    <view wx:for="{{recommendations}}" wx:key="id" class="card">
+      <view class="card-header">
+        <text class="brand">{{item.brand}}</text>
+        <text class="name">{{item.englishName}}</text>
+        <text class="name-cn" wx:if="{{item.chineseName}}">{{item.chineseName}}</text>
+      </view>
+      
+      <view class="tags">
+        <text class="tag" wx:for="{{item.displayFamilies}}" wx:key="*this" wx:for-item="family">{{family}}</text>
+        <text class="tag" wx:for="{{item.reviewTags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+      </view>
+
+      <view class="notes">
+        <view class="note-row"><text class="note-label">前调</text><text class="note-val">{{item.topNotesText}}</text></view>
+        <view class="note-row"><text class="note-label">中调</text><text class="note-val">{{item.middleNotesText}}</text></view>
+        <view class="note-row"><text class="note-label">后调</text><text class="note-val">{{item.baseNotesText}}</text></view>
+      </view>
+
+      <view class="reasons" wx:if="{{item.reasons.length}}">
+        <text class="reason-title">推荐理由</text>
+        <view class="reason-item" wx:for="{{item.reasons}}" wx:key="*this" wx:for-item="reason">
+          <text class="bullet">•</text>
+          <text>{{reason}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

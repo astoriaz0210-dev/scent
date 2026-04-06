@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "香水推荐助手",
+    "navigationBarBackgroundColor": "#fffaf6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f3ef",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
